@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+data/
+checkpoints/
+logs/
+results/
+
+*.pt
+*.pth
+*.ckpt
+*.zip
+*.tar.gz
