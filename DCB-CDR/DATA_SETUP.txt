@@ -1,0 +1,2 @@
+See README.md for prepared data extraction and raw data preprocessing.
+The default data root is ./data/. Data and model weights are not included.
