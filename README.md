@@ -7,7 +7,7 @@ Authors: Seokhwi Choi, Dahyun Jeong, Naeun Park, and Heasoo Hwang (University of
 
 ## Requirements
 
-- Python 3.10 or 3.11 is recommended (the original Python version was not recorded here).
+- Use Python 3.10 for preprocessing. The current split code passes a set to `random.sample`, which requires a sequence in Python 3.11 and later.
 - PyTorch 2.5.1 with CUDA 12.1 and a compatible GPU/driver.
 - Install dependencies from the supplied environment version list:
 
@@ -21,7 +21,9 @@ The dependency list reflects the original environment; installation and training
 
 ## Data Preparation
 
-### Option A: Prepared experiment splits
+The repository includes preprocessing and user-splitting code. It does not include raw reviews or the processed experiment splits.
+
+### Using an existing local archive
 
 If you have obtained the prepared archive `DCB-CDR_processed_data.tar.gz`, extract it from the repository root as follows:
 
@@ -30,9 +32,9 @@ mkdir -p data
 tar -xzf /path/to/DCB-CDR_processed_data.tar.gz -C data
 ```
 
-This creates `data/ready/` with three user-split ratios, three tasks per ratio, and four CSV files per task (`train_src.csv`, `train_tgt.csv`, `train_meta.csv`, `test.csv`). The archive is not included in this repository. A download link can be added once data redistribution and hosting are confirmed.
+This creates `data/ready/` with three user-split ratios, three tasks per ratio, and four CSV files per task (`train_src.csv`, `train_tgt.csv`, `train_meta.csv`, `test.csv`).
 
-### Option B: Preprocess the original datasets
+### Preparing data from the original datasets
 
 Create the following directories:
 
@@ -40,7 +42,7 @@ Create the following directories:
 mkdir -p data/raw data/mid data/ready
 ```
 
-Download the Amazon 5-core review datasets from the [original dataset page](http://jmcauley.ucsd.edu/data/amazon/) and place the following files in `data/raw/`:
+Download the Amazon 5-core review datasets from the [original dataset page](https://jmcauley.ucsd.edu/data/amazon/links.html) and place the following files in `data/raw/`:
 
 - `reviews_Books_5.json.gz`
 - `reviews_Movies_and_TV_5.json.gz`
@@ -55,7 +57,7 @@ PYTHONHASHSEED=1 python entry.py --root ./ --process_data_mid 1
 PYTHONHASHSEED=1 python entry.py --root ./ --process_data_ready 1
 ```
 
-The preprocessing implementation uses a fixed split seed (2020) but maps identifiers using sets. Prefer the prepared splits when exact correspondence with the original experiment data is required. Do not rerun preprocessing over the prepared splits.
+The preprocessing implementation uses a fixed split seed (2020) but maps identifiers using sets. Regenerated user IDs and splits can vary with the Python environment and hash seed. If you already have the original splits, keep them separate from regenerated files to avoid overwriting them.
 
 ## Task Definitions
 
